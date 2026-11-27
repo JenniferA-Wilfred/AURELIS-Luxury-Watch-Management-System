@@ -1,140 +1,213 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AURELIS | Luxury Watches</title>
-
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f2eb;
-            color: #222;
-        }
-
-        header {
-            background: #111;
-            color: white;
-            padding: 22px;
-            text-align: center;
-        }
-
-        header h1 {
-            letter-spacing: 5px;
-        }
-
-        .container {
-            width: 85%;
-            margin: 30px auto;
-        }
-
-        .watch-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 20px;
-        }
-
-        .watch-card {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px #ccc;
-        }
-
-        .watch-card h2 {
-            color: #9b783e;
-        }
-
-        .price {
-            font-weight: bold;
-            font-size: 18px;
-        }
-
-        .pagination {
-            margin: 30px 0;
-            text-align: center;
-        }
-
-        .pagination a {
-            display: inline-block;
-            padding: 10px 15px;
-            margin: 5px;
-            background: #111;
-            color: white;
-            text-decoration: none;
-            border-radius: 4px;
-        }
-
-        footer {
-            background: #111;
-            color: white;
-            text-align: center;
-            padding: 15px;
-        }
-    </style>
+    <link rel="stylesheet" href="{% static 'watches/style.css' %}">
 </head>
-
 <body>
 
-<header>
-    <h1>AURELIS</h1>
-    <p>Timeless Luxury. Exceptional Craftsmanship.</p>
+<header class="navbar">
+    <a href="#home" class="logo">AURELIS <span>LUXURY WATCHES</span></a>
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#collection">COLLECTION</a>
+        <a href="#craftsmanship">CRAFTSMANSHIP</a>
+        <a href="#service">SERVICE</a>
+        <a href="#appointment">APPOINTMENT</a>
+        <a href="#login">LOGIN</a>
+    </nav>
 </header>
 
-<div class="container">
+<section id="home" class="hero">
+    <p class="small-title">AURELIS WATCH COMPANY</p>
+    <h1>TIME.<br>REFINED.</h1>
+    <p>Precision crafted watches for every moment.</p>
+    <a href="#collection" class="main-button">EXPLORE COLLECTION</a>
+</section>
 
-    <h2>Our Luxury Watch Collection</h2>
+<section class="intro">
+    <p class="section-label">THE AURELIS STANDARD</p>
+    <h2>BUILT FOR EVERY<br>MOMENT.</h2>
+    <p>AURELIS combines traditional watchmaking with modern design.</p>
+</section>
 
-    <p>Total Watches: {{ total_watches }}</p>
+<section id="collection" class="collection">
+    <p class="section-label">OUR COLLECTION</p>
+    <h2>FIND YOUR<br>TIMEPIECE.</h2>
 
-    <div class="watch-list">
-
-        {% for watch in page_obj %}
-
+    <div class="watch-grid">
         <div class="watch-card">
-            <h2>{{ watch.name }}</h2>
-
-            <p><strong>Model:</strong> {{ watch.model }}</p>
-
-            <p><strong>Type:</strong> {{ watch.watch_type }}</p>
-
-            <p><strong>Serial Number:</strong> {{ watch.serial_number }}</p>
-
-            <p class="price">Price: ₹{{ watch.price }}</p>
+            <div class="watch-image watch-one"></div>
+            <h3>Aurelian 42</h3>
+            <p>Classic · 42mm case</p>
+            <a href="#appointment">SERVICE THIS MODEL →</a>
         </div>
 
-        {% empty %}
+        <div class="watch-card">
+            <div class="watch-image watch-two"></div>
+            <h3>Aurelian Chronograph</h3>
+            <p>Chronograph · 44mm case</p>
+            <a href="#appointment">SERVICE THIS MODEL →</a>
+        </div>
 
-        <p>No watches are currently available.</p>
+        <div class="watch-card">
+            <div class="watch-image watch-three"></div>
+            <h3>Aurelian Heritage</h3>
+            <p>Heritage · 40mm case</p>
+            <a href="#appointment">SERVICE THIS MODEL →</a>
+        </div>
+    </div>
+</section>
 
-        {% endfor %}
+<section id="craftsmanship" class="craftsmanship">
+    <div class="craft-image"></div>
+    <div class="craft-content">
+        <p class="section-label">CRAFTSMANSHIP</p>
+        <h2>PRECISION IN<br>EVERY DETAIL.</h2>
+        <p>Every watch is designed with precision and care.</p>
+        <a href="#service" class="outline-button">DISCOVER OUR SERVICE</a>
+    </div>
+</section>
 
+<section id="service" class="service">
+    <p class="section-label">AURELIS SERVICE</p>
+    <h2>CARE FOR YOUR<br>TIMEPIECE.</h2>
+
+    <div class="service-grid">
+        <div class="service-box">
+            <h3>COMPLETE SERVICE</h3>
+            <p>Professional watch maintenance.</p>
+        </div>
+        <div class="service-box">
+            <h3>POLISHING</h3>
+            <p>Restore your watch's appearance.</p>
+        </div>
+        <div class="service-box">
+            <h3>INSPECTION</h3>
+            <p>Check watch condition and performance.</p>
+        </div>
+        <div class="service-box">
+            <h3>BATTERY SERVICE</h3>
+            <p>Battery replacement and checks.</p>
+        </div>
+    </div>
+</section>
+
+<section id="appointment" class="appointment">
+    <div class="appointment-intro">
+        <p class="section-label">SERVICE APPOINTMENT</p>
+        <h2>YOUR WATCH.<br>OUR ATTENTION.</h2>
+        <p>Book a service appointment with AURELIS.</p>
     </div>
 
-    <div class="pagination">
+    <form id="appointmentForm" class="appointment-form">
+        <label for="name">YOUR NAME</label>
+        <input type="text" id="name" placeholder="Full name" required>
+        <small id="nameError"></small>
 
-        {% if page_obj.has_previous %}
-            <a href="?page=1">First</a>
-            <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
-        {% endif %}
+        <label for="phone">MOBILE NUMBER</label>
+        <div class="phone-input">
+            <span>+91</span>
+            <input type="tel" id="phone" placeholder="10 digit number" maxlength="10" required>
+        </div>
+        <small id="phoneError"></small>
 
-        <span>
-            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-        </span>
+        <label for="watchModel">WATCH MODEL</label>
+        <select id="watchModel" required>
+            <option value="">Select watch</option>
+            <option>Aurelian 42</option>
+            <option>Aurelian Chronograph</option>
+            <option>Aurelian Heritage</option>
+        </select>
+        <small id="watchError"></small>
 
-        {% if page_obj.has_next %}
-            <a href="?page={{ page_obj.next_page_number }}">Next</a>
-            <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
-        {% endif %}
+        <label for="serialNumber">SERIAL NUMBER</label>
+        <input type="text" id="serialNumber" placeholder="Serial number" required>
+        <button type="button" id="serialHelp" class="help-link">WHERE CAN I FIND IT?</button>
+        <small id="serialError"></small>
 
+        <label for="serviceType">SERVICE REQUIRED</label>
+        <select id="serviceType" required>
+            <option value="">Select service</option>
+            <option>Complete Service</option>
+            <option>Polishing</option>
+            <option>Inspection</option>
+            <option>Battery Replacement</option>
+        </select>
+        <small id="serviceError"></small>
+
+        <label for="preferredDate">PREFERRED DATE</label>
+        <input type="date" id="preferredDate" required>
+        <small id="dateError"></small>
+
+        <label for="details">ADDITIONAL DETAILS</label>
+        <textarea id="details" rows="4" placeholder="Enter details"></textarea>
+
+        <button type="submit" class="main-button">REQUEST APPOINTMENT</button>
+    </form>
+</section>
+
+<section id="login" class="login-section">
+    <div class="login-box">
+        <p class="section-label">AURELIS ACCOUNT</p>
+        <h2 id="loginTitle">WELCOME<br>BACK.</h2>
+        <p id="loginText">Login to your AURELIS account.</p>
+
+        <form id="loginForm">
+            <label for="loginUsername">USERNAME</label>
+            <input type="text" id="loginUsername" placeholder="Username" required>
+
+            <label for="loginPassword">PASSWORD</label>
+            <input type="password" id="loginPassword" placeholder="Password" required>
+
+            <p id="loginError"></p>
+            <button type="submit" class="main-button">LOGIN</button>
+
+            <p>New to AURELIS?
+                <button type="button" id="showSignup">CREATE ACCOUNT</button>
+            </p>
+        </form>
+
+        <form id="signupForm" style="display:none;">
+            <label for="signupUsername">USERNAME</label>
+            <input type="text" id="signupUsername" placeholder="Create username" required>
+
+            <label for="signupPassword">PASSWORD</label>
+            <input type="password" id="signupPassword" placeholder="Create password" required>
+
+            <label for="confirmPassword">CONFIRM PASSWORD</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+
+            <p id="signupError"></p>
+            <button type="submit" class="main-button">CREATE ACCOUNT</button>
+
+            <p>Already have an account?
+                <button type="button" id="showLogin">LOGIN</button>
+            </p>
+        </form>
     </div>
+</section>
 
+<div id="serialPopup" class="popup">
+    <div class="popup-box">
+        <button type="button" id="closePopup" class="close-button">×</button>
+        <p class="section-label">WATCH INFORMATION</p>
+        <h2>WHERE CAN I FIND MY SERIAL NUMBER?</h2>
+        <p>Find the serial number on the watch caseback or warranty card.</p>
+    </div>
 </div>
 
-<footer>
-    <p>© 2026 AURELIS Luxury Watches</p>
-</footer>
-
+<div id="successMessage" class="popup">
+    <div class="popup-box success-box">
+        <p class="section-label">AURELIS SERVICE</p>
+        <h2>THANK YOU.</h2>
+        <p>Your appointment details have been validated successfully.</p>
+        <button type="button" id="closeSuccess" class="main-button">CLOSE</button>
+    </div>
+</div>
+<script src="{% static 'watches/script.js' %}"></script>
 </body>
 </html>
