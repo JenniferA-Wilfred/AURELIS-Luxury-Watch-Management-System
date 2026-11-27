@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELIS | Luxury Watches</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f2eb;
+            color: #222;
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        header h1 {
+            letter-spacing: 5px;
+        }
+
+        .container {
+            width: 85%;
+            margin: 30px auto;
+        }
+
+        .watch-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .watch-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .watch-card h2 {
+            color: #9b783e;
+        }
+
+        .price {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .pagination {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .pagination a {
+            display: inline-block;
+            padding: 10px 15px;
+            margin: 5px;
+            background: #111;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AURELIS</h1>
+    <p>Timeless Luxury. Exceptional Craftsmanship.</p>
+</header>
+
+<div class="container">
+
+    <h2>Our Luxury Watch Collection</h2>
+
+    <p>Total Watches: {{ total_watches }}</p>
+
+    <div class="watch-list">
+
+        {% for watch in page_obj %}
+
+        <div class="watch-card">
+            <h2>{{ watch.name }}</h2>
+
+            <p><strong>Model:</strong> {{ watch.model }}</p>
+
+            <p><strong>Type:</strong> {{ watch.watch_type }}</p>
+
+            <p><strong>Serial Number:</strong> {{ watch.serial_number }}</p>
+
+            <p class="price">Price: ₹{{ watch.price }}</p>
+        </div>
+
+        {% empty %}
+
+        <p>No watches are currently available.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="pagination">
+
+        {% if page_obj.has_previous %}
+            <a href="?page=1">First</a>
+            <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+        {% endif %}
+
+        <span>
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Next</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+        {% endif %}
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 AURELIS Luxury Watches</p>
+</footer>
+
+</body>
+</html>

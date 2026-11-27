@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AURELIS - User Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f1eb;
+            text-align: center;
+            padding: 40px;
+        }
+        .profile-box {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #b08d57;
+        }
+        img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #b08d57;
+        }
+        button {
+            background: #b08d57;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .errorlist {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-box">
+        <h2>AURELIS</h2>
+        <h3>User Profile</h3>
+
+        {% if profile.profile_image %}
+            <img src="{{ profile.profile_image.url }}" alt="Profile Image">
+        {% else %}
+            <p>No profile image uploaded.</p>
+        {% endif %}
+
+        <h3>{{ request.user.username }}</h3>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Upload / Update Image</button>
+        </form>
+
+        <p>Allowed formats: JPG, JPEG, PNG</p>
+        <p>Maximum image size: 2 MB</p>
+    </div>
+</body>
+</html>
