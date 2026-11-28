@@ -13,15 +13,22 @@ def profile_view(request):
 
         if form.is_valid():
             form.save()
-            return redirect('profile')
+            return redirect('profile_display')
     else:
         form = UserProfileForm(instance=profile)
 
-    return render(request, 'watches/profile.html', {
+    return render(request, 'profile.html', {
         'form': form,
         'profile': profile
     })
 
+@login_required
+def profile_display(request):
+    profile, created = UserProfile.objects.get_or_create(user=request.user)
+
+    return render(request, 'profile_display.html', {
+        'profile': profile
+    })
 
 def index(request):
     watches = Watch.objects.all().order_by('id')
@@ -34,12 +41,10 @@ def index(request):
         'total_watches': watches.count()
     })
 
-
 @login_required
 def watch_list(request):
     watches = Watch.objects.all().order_by('id')
     return render(request, 'watches/watch_list.html', {'watches': watches})
-
 
 @login_required
 def watch_create(request):
@@ -56,7 +61,6 @@ def watch_create(request):
         'form': form,
         'title': 'Add New Watch'
     })
-
 
 @login_required
 def watch_update(request, pk):
@@ -75,7 +79,6 @@ def watch_update(request, pk):
         'form': form,
         'title': 'Update Watch'
     })
-
 
 @login_required
 def watch_delete(request, pk):

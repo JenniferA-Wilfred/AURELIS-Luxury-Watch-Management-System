@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AURELIS - User Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f1eb;
+            text-align: center;
+            padding: 40px;
+        }
+        .profile-box {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #b08d57;
+            letter-spacing: 2px;
+        }
+        img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #b08d57;
+        }
+        .details {
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            background: #b08d57;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-box">
+        <h2>AURELIS</h2>
+        <h3>User Profile</h3>
+
+        {% if profile.profile_image %}
+            <img src="{{ profile.profile_image.url }}" alt="Profile Image">
+        {% endif %}
+
+        <div class="details">
+            <h3>{{ request.user.get_full_name|default:request.user.username }}</h3>
+
+            <p><strong>Username:</strong> {{ request.user.username }}</p>
+
+            {% if request.user.email %}
+                <p><strong>Email:</strong> {{ request.user.email }}</p>
+            {% endif %}
+        </div>
+
+        <a href="{% url 'profile' %}" class="back-button">
+            Change Profile Image
+        </a>
+    </div>
+</body>
+</html>
