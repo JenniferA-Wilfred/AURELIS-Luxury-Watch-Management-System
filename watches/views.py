@@ -1,10 +1,8 @@
-
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from .models import UserProfile, Watch
 from .forms import UserProfileForm, WatchForm
-
 
 @login_required
 def profile_view(request):
@@ -37,14 +35,13 @@ def index(request):
     })
 
 
+@login_required
 def watch_list(request):
     watches = Watch.objects.all().order_by('id')
-
-    return render(request, 'watches/watch_list.html', {
-        'watches': watches
-    })
+    return render(request, 'watches/watch_list.html', {'watches': watches})
 
 
+@login_required
 def watch_create(request):
     if request.method == 'POST':
         form = WatchForm(request.POST)
@@ -61,6 +58,7 @@ def watch_create(request):
     })
 
 
+@login_required
 def watch_update(request, pk):
     watch = get_object_or_404(Watch, pk=pk)
 
@@ -79,6 +77,7 @@ def watch_update(request, pk):
     })
 
 
+@login_required
 def watch_delete(request, pk):
     watch = get_object_or_404(Watch, pk=pk)
 

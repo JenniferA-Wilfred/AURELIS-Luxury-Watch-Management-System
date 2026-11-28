@@ -12,7 +12,6 @@ class Watch(models.Model):
     def __str__(self):
         return self.name
 
-
 class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     profile_image = models.ImageField(
